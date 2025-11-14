@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.color{
+   color:#20B2AA ; 
+}
+.bg{
+    background: #20B2AA;
+}
+
+.p{
+    color: #919191 ;
+}
+p{
+    font-family: "Plus Jakarta Sans", "Plus Jakarta Sans Fallback", sans-serif;
+}
+
+input, textarea{
+    @apply my-[5px] border px-[10px]  w-[100%] py-[10px] rounded-[5px]
+}
+.input{
+    @apply px-[10px] border w-[100%] py-[10px] rounded-[5px] my-[5px] !text-[#303030] 
+}
+input:focus,textarea:focus{
+    @apply ring-[#20B2AA] ring-2 outline-0  
+}
+button {
+   @apply !bg-[#20B2AA]
+}
+.btn{
+    @apply bg-[#20B2AA] text-white w-full py-[10px] rounded-[5px] duration-500 hover:scale-[1.02]
+}
+.ld{
+    border-right: 1px solid rgb(199, 199, 199);
+}
+.input2{
+    @apply border border-gray-300 rounded-[4px] px-[10px] py-[10px] text-[18px] font-semibold  
+}
+.input2:focus{
+    @apply outline-none
+}
+textarea{
+    min-height: 110px;
+    @apply border
+}
+.loader {
+  border: 10px solid #f3f3f3;
+  border-top: 6px solid #20B2AA;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 0.1s linear infinite;
+  margin: 40px auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(720deg); }
+}
+
+.border{
+    border: 1px solid #9e9eaf;
+}
+
+.font{
+  font-family: "Rajdhani", sans-serif !important;
+
+}
+/* Heading (like h1/h2) */
+.heading {
+  @apply text-[30px] lg:text-[35px] 2xl:text-[40px]  ;
+  font-family: "Rajdhani", sans-serif !important;
+}
+/* Paragraph */
+.para {
+  @apply text-[14px] md:text-[15px] lg:text-[16px] ;
+}
+
+/* Subheading (like h3/h4) */
+.subheading {
+  @apply  text-[18px] !text-[#303030] md:text-[19px] lg:text-[21px] ;
+
+}
+
+.blogcontent ul {
+  list-style-type: disc;
+  /* bullets */
+  padding-left: 1.5rem;
+  /* indentation */
+  margin-bottom: 1rem;
+}
+
+
+.blogcontent ul {
+  list-style-type: disc;
+}
+
+.blogcontent ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.blogcontent h1 {
+  font-size: 32px;
+  margin-top: 15px;
+  margin-bottom: 10px;
+  font-weight: 900;
+}
+
+.blogcontent h2 {
+  font-size: 24px;
+  margin-top: 14px;
+  margin-bottom: 8px;
+  font-weight: 800;
+
+}
+
+.blogcontent h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: 12px;
+  margin-bottom: 7px;
+
+}
+
+
+
+.blogcontent ul,
+.blogcontent ol {
+  margin-top: 12px;
+  margin-bottom: 7px;
+  font-weight: 700;
+
+}
+
+.blogcontent strong {
+  margin-top: 9px;
+  margin-bottom: 5px;
+}
+
+.blogcontent p {
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+.blogcontent img {
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+.ql-align-right {
+  text-align: right;
+}
+
+.ql-align-center {
+  text-align: center;
+}
+
+.ql-align-justify {
+  text-align: justify;
+}
+
+.ql-align-left {
+  text-align: left;
+}
+
+
+.blogcontent {
+  width: 100%;
+}
+.ql-toolbar {
+  @apply !sticky top-[60px] z-50 bg-white border-b border-gray-200;
+}
+.ql-container {
+  resize: vertical; /* allows vertical resizing */
+  overflow: auto;
+  min-height: 150px;
+  max-height: 600px; /* optional limit */
+}

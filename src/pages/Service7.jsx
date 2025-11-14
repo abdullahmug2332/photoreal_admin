@@ -1,0 +1,236 @@
+import { useEffect, useState } from "react";
+import axios from "axios";
+import { useSelector } from "react-redux";
+import { baseURL } from "../../API/baseURL";
+import Loader from "../components/Loader";
+
+const Service7 = () => {
+  const [isLoading, setIsLoading] = useState(true);
+  const [data, setData] = useState(null);
+  const toggle = useSelector((state) => state.toggle.value);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const res = await axios.get(`${baseURL}/service7`);
+        setData(res.data);
+      } catch (err) {
+        console.error(err);
+        alert("Error fetching data");
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchData();
+  }, []);
+
+  if (!data) return <Loader />;
+
+  // --- Section Helpers ---
+  const updateSection = (secIdx, key, value) => {
+    const newSections = [...data.sections];
+    newSections[secIdx][key] = value;
+    setData({ ...data, sections: newSections });
+  };
+
+  const updateListItem = (secIdx, idx, value) => {
+    const newSections = [...data.sections];
+    newSections[secIdx].list = newSections[secIdx].list || [];
+    newSections[secIdx].list[idx] = value;
+    setData({ ...data, sections: newSections });
+  };
+
+  const addListItem = (secIdx) => {
+    const newSections = [...data.sections];
+    newSections[secIdx].list = newSections[secIdx].list || [];
+    newSections[secIdx].list.push("");
+    setData({ ...data, sections: newSections });
+  };
+
+  const removeListItem = (secIdx, idx) => {
+    const newSections = [...data.sections];
+    newSections[secIdx].list.splice(idx, 1);
+    setData({ ...data, sections: newSections });
+  };
+
+  const updateParagraph = (secIdx, idx, value) => {
+    const newSections = [...data.sections];
+    newSections[secIdx].paragraphs = newSections[secIdx].paragraphs || [];
+    newSections[secIdx].paragraphs[idx] = value;
+    setData({ ...data, sections: newSections });
+  };
+
+  const addParagraph = (secIdx) => {
+    const newSections = [...data.sections];
+    newSections[secIdx].paragraphs = newSections[secIdx].paragraphs || [];
+    newSections[secIdx].paragraphs.push("");
+    setData({ ...data, sections: newSections });
+  };
+
+  const removeParagraph = (secIdx, idx) => {
+    const newSections = [...data.sections];
+    newSections[secIdx].paragraphs.splice(idx, 1);
+    setData({ ...data, sections: newSections });
+  };
+
+  // --- Save ---
+  const handleSave = async () => {
+    setIsLoading(true);
+    try {
+      await axios.put(`${baseURL}/service7`, data);
+      alert("Service7 page updated successfully!");
+    } catch (err) {
+      console.error(err);
+      alert("Error updating Service7 page.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <div
+      className={`${toggle === false ? "w-full" : "md:w-[80%] lg:w-[82%] xl:w-[85%] 2xl:w-[87%]"} 
+      duration-500 font-semibold ml-auto py-[20px] px-[30px] mt-[40px] p-6 space-y-3`}
+    >
+      {isLoading && <Loader />}
+
+      {/* Title */}
+      <div>
+        <h2 className="text-lg font-bold">Title</h2>
+        <input
+          type="text"
+          value={data.title}
+          onChange={(e) => setData({ ...data, title: e.target.value })}
+          className="w-full border p-2 rounded mb-2"
+        />
+        {/* Save Button */}
+      <button
+        onClick={handleSave}
+        className="bg-blue-600 text-white px-4 py-2 rounded  mt-4"
+      >
+        Save All Changes
+      </button>
+      </div>
+
+      {/* Highlighted Titles */}
+      <div>
+        <h2 className="text-lg font-bold mt-4">Highlighted Titles</h2>
+        {(data.highlightedtitle || []).map((item, idx) => (
+          <div key={idx} className="flex gap-2 mb-1">
+            <input
+              type="text"
+              value={item}
+              onChange={(e) => {
+                const newTitles = [...data.highlightedtitle];
+                newTitles[idx] = e.target.value;
+                setData({ ...data, highlightedtitle: newTitles });
+              }}
+              className="w-full border p-2 rounded"
+            />
+            <button
+              onClick={() => {
+                const newTitles = [...data.highlightedtitle];
+                newTitles.splice(idx, 1);
+                setData({ ...data, highlightedtitle: newTitles });
+              }}
+              className="bg-red-500 text-white px-3 py-1 rounded"
+            >
+              Remove
+            </button>
+          </div>
+        ))}
+        <button
+          onClick={() =>
+            setData({ ...data, highlightedtitle: [...data.highlightedtitle, ""] })
+          }
+          className="bg-green-600 text-white px-4 py-2 rounded mt-1"
+        >
+          Add Highlighted Title
+        </button>
+        {/* Save Button */}
+      <button
+        onClick={handleSave}
+        className="bg-blue-600 text-white px-4 py-2 rounded ml-1 mt-4"
+      >
+        Save All Changes
+      </button>
+      </div>
+
+    
+
+      {/* Sections */}
+      <h2 className="text-lg font-bold mt-4">Sections</h2>
+      {(data.sections || []).map((section, secIdx) => (
+        <div key={secIdx} className="border p-2 rounded mb-4">
+          {section.title && (
+            <input
+              type="text"
+              value={section.title}
+              onChange={(e) => updateSection(secIdx, "title", e.target.value)}
+              className="w-full border p-1 rounded mb-2"
+              placeholder="Section Title"
+            />
+          )}
+
+          {/* Paragraphs */}
+          {(section.paragraphs || []).map((para, idx) => (
+            <div key={idx} className="flex gap-2 mb-1">
+              <textarea
+                value={para}
+                onChange={(e) => updateParagraph(secIdx, idx, e.target.value)}
+                className="w-full border p-1 rounded"
+              />
+              <button
+                onClick={() => removeParagraph(secIdx, idx)}
+                className="bg-red-500 text-white px-2 py-1 rounded"
+              >
+                Remove
+              </button>
+            </div>
+          ))}
+          <button
+            onClick={() => addParagraph(secIdx)}
+            className="bg-green-600 text-white px-4 py-2 rounded mt-1"
+          >
+            Add Paragraph
+          </button>
+
+          {/* Lists */}
+          {(section.list || []).map((item, idx) => (
+            <div key={idx} className="flex gap-2 mb-1">
+              <input
+                type="text"
+                value={item}
+                onChange={(e) => updateListItem(secIdx, idx, e.target.value)}
+                className="w-full border p-1 rounded"
+              />
+              <button
+                onClick={() => removeListItem(secIdx, idx)}
+                className="bg-red-500 text-white px-2 py-1 rounded"
+              >
+                Remove
+              </button>
+            </div>
+          ))}
+          <button
+            onClick={() => addListItem(secIdx)}
+            className="bg-green-600 text-white px-4 py-2 rounded mt-1 ml-1"
+          >
+            Add List Item
+          </button>
+          {/* Save Button */}
+      <button
+        onClick={handleSave}
+        className="bg-blue-600 text-white px-4 py-2 rounded  mt-4 ml-1"
+      >
+        Save All Changes
+      </button>
+        </div>
+      ))}
+
+      
+    </div>
+  );
+};
+
+export default Service7;
